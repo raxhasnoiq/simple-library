@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Library</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <img src="image/tumbnail.png" alt="MyLibrary" class="logo-img" />
+        <span class="logo-text">MyLibrary</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-filter="all">All Books</button>
+        <button class="nav-btn" data-filter="reading">Reading</button>
+        <button class="nav-btn" data-filter="completed">Completed</button>
+        <button class="nav-btn" data-filter="wishlist">Wishlist</button>
+      </nav>
+      <button class="add-btn" id="openModal">+ Add Book</button>
+    </div>
+  </header>
+
+  <!-- Hero / Stats Bar -->
+  <section class="stats-bar">
+    <div class="stat">
+      <span class="stat-number" id="totalCount">0</span>
+      <span class="stat-label">Total Books</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number" id="readingCount">0</span>
+      <span class="stat-label">Reading</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number" id="completedCount">0</span>
+      <span class="stat-label">Completed</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number" id="wishlistCount">0</span>
+      <span class="stat-label">Wishlist</span>
+    </div>
+  </section>
+
+  <!-- Search -->
+  <section class="search-section">
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search by title, author, or genre…" />
+    </div>
+  </section>
+
+  <!-- Book Grid -->
+  <main class="container">
+    <div class="book-grid" id="bookGrid"></div>
+    <p class="empty-state" id="emptyState" hidden>No books found. Add one or try a different filter.</p>
+  </main>
+
+  <!-- Add / Edit Modal -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Book</h2>
+        <button class="close-btn" id="closeModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="bookForm" novalidate>
+        <input type="hidden" id="bookId" />
+
+        <div class="form-group">
+          <label for="bookTitle">Title <span class="required">*</span></label>
+          <input type="text" id="bookTitle" placeholder="e.g. The Great Gatsby" required />
+          <span class="field-error" id="titleError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="bookAuthor">Author <span class="required">*</span></label>
+          <input type="text" id="bookAuthor" placeholder="e.g. F. Scott Fitzgerald" required />
+          <span class="field-error" id="authorError"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bookGenre">Genre</label>
+            <select id="bookGenre">
+              <option value="">Select genre</option>
+              <option>Fiction</option>
+              <option>Non-Fiction</option>
+              <option>Science Fiction</option>
+              <option>Fantasy</option>
+              <option>Mystery</option>
+              <option>Biography</option>
+              <option>History</option>
+              <option>Romance</option>
+              <option>Self-Help</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bookYear">Year</label>
+            <input type="number" id="bookYear" placeholder="e.g. 1925" min="1000" max="2099" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bookStatus">Status</label>
+          <select id="bookStatus">
+            <option value="wishlist">Wishlist</option>
+            <option value="reading">Reading</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="bookRating">Rating</label>
+          <div class="star-rating" id="starRating" role="radiogroup" aria-label="Rating">
+            <button type="button" class="star" data-value="1" aria-label="1 star">★</button>
+            <button type="button" class="star" data-value="2" aria-label="2 stars">★</button>
+            <button type="button" class="star" data-value="3" aria-label="3 stars">★</button>
+            <button type="button" class="star" data-value="4" aria-label="4 stars">★</button>
+            <button type="button" class="star" data-value="5" aria-label="5 stars">★</button>
+          </div>
+          <input type="hidden" id="bookRating" value="0" />
+        </div>
+
+        <div class="form-group">
+          <label for="bookNotes">Notes</label>
+          <textarea id="bookNotes" rows="3" placeholder="Any thoughts or notes…"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="cancelModal">Cancel</button>
+          <button type="submit" class="btn-primary" id="saveBtn">Save Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay" id="deleteOverlay" role="dialog" aria-modal="true" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Remove Book?</h2>
+        <button class="close-btn" id="closeDelete" aria-label="Close">&times;</button>
+      </div>
+      <p class="delete-msg">This will permanently remove <strong id="deleteBookTitle"></strong> from your library.</p>
+      <div class="form-actions">
+        <button class="btn-secondary" id="cancelDelete">Cancel</button>
+        <button class="btn-danger" id="confirmDelete">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
